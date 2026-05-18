@@ -83,27 +83,29 @@ class _OraclePageState extends State<OraclePage>
       body: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: _onTap,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            if (_stage == _OracleStage.consulting)
-              Positioned.fill(
-                child: AnimatedBuilder(
-                  animation: _consultController,
-                  builder: (context, _) {
-                    return CustomPaint(
-                      painter: _RipplePainter(_consultController.value),
-                    );
-                  },
+        child: SizedBox.expand(
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              if (_stage == _OracleStage.consulting)
+                Positioned.fill(
+                  child: AnimatedBuilder(
+                    animation: _consultController,
+                    builder: (context, _) {
+                      return CustomPaint(
+                        painter: _RipplePainter(_consultController.value),
+                      );
+                    },
+                  ),
                 ),
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 700),
+                switchInCurve: Curves.easeOut,
+                switchOutCurve: Curves.easeIn,
+                child: _buildCenter(),
               ),
-            AnimatedSwitcher(
-              duration: const Duration(milliseconds: 700),
-              switchInCurve: Curves.easeOut,
-              switchOutCurve: Curves.easeIn,
-              child: _buildCenter(),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
